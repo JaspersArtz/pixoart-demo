@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixoart Studio — Preview Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="Logo/LOGOpixel.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- SIDEBAR NAV -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <span class="sidebar-logo-mark"><img src="Logo/LOGOpixel.png" alt="Pixoart"></span>
+            <span>Pixoart</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <button class="nav-btn active" data-tab="convert" data-i18n-title="tab_convert" title="Dönüştür">
+                <i class="fas fa-magic"></i><span data-i18n="tab_convert">Dönüştür</span>
+            </button>
+            <button class="nav-btn" data-tab="animate" data-i18n-title="tab_animate" title="Animasyon">
+                <i class="fas fa-film"></i><span data-i18n="tab_animate">Animasyon</span>
+            </button>
+            <button class="nav-btn" data-tab="spritesheet" title="Sprite Sheet">
+                <i class="fas fa-th"></i><span data-i18n="tab_sprite">Sprite Sheet</span>
+            </button>
+            <button class="nav-btn" data-tab="palette" data-i18n-title="tab_palette" title="Palet">
+                <i class="fas fa-palette"></i><span data-i18n="tab_palette">Palet</span>
+            </button>
+            <button class="nav-btn" data-tab="export" title="Export">
+                <i class="fas fa-file-export"></i><span data-i18n="tab_export">Export</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="https://discord.gg/PHfqYWX3zm" target="_blank" title="Discord"><i class="fab fa-discord"></i></a>
+            <a href="https://github.com/JaspersWq" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="app-main">
+
+        <!-- HEADER -->
+        <header class="app-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                <h1><span class="brand-pixel">Pixo</span><span class="brand-art">art</span> <span class="badge">STUDIO</span></h1>
+            </div>
+            <div class="header-right">
+                <button type="button" class="btn-pro-header hidden" id="headerProBtn">
+                    <i class="fas fa-crown"></i> <span data-i18n="btn_get_pro">Pro Al</span>
+                </button>
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="tr">TR</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+                <div class="file-status" id="fileStatus">
+                    <i class="fas fa-image"></i>
+                    <span id="fileStatusText" data-i18n="no_file">Görsel yüklenmedi</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- TABS CONTENT -->
+        <div class="tab-content" id="tab-convert">
+            <div class="workspace">
+                <!-- LEFT PANEL: Controls -->
+                <div class="panel controls-panel">
+                    <div class="controls-body">
+                        <!-- Upload -->
+                        <section class="panel-section panel-section-tight">
+                            <div class="upload-zone" id="uploadZone" role="button" tabindex="0">
+                                <div class="upload-inner" id="uploadInner">
+                                    <div class="upload-icon-wrap"><i class="fas fa-cloud-upload-alt"></i></div>
+                                    <p class="upload-main" data-i18n="upload_main">Görsel Yükle</p>
+                                    <p class="upload-sub" data-i18n="upload_sub">Sürükle & bırak · JPG PNG GIF WebP · Max 20MB</p>
+                                </div>
+                                <div class="upload-preview-wrap" id="uploadPreviewWrap" style="display:none">
+                                    <img id="uploadThumb" class="upload-thumb" alt="">
+                                    <div class="upload-preview-info">
+                                        <span class="upload-filename" id="uploadFilename"></span>
+                                        <span class="upload-filesize" id="uploadFilesize"></span>
+                                    </div>
+                                    <button class="upload-clear-btn" id="uploadClearBtn" type="button">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <input type="file" id="fileInput" accept="image/*" style="display:none">
+                            <button type="button" class="btn-xs try-sample-btn" id="trySampleBtn">
+                                <i class="fas fa-wand-magic-sparkles"></i> <span data-i18n="btn_try_sample">AI Mixel Örneğini Dene</span>
+                            </button>
+                        </section>
+
+                        <!-- AI De-Mixel & Size (Core) -->
+                        <section class="panel-section">
+                            <div class="section-title"><i class="fas fa-th-large"></i> <span data-i18n="sec_pixel_config">Piksel & Boyut</span></div>
+
+                            <label class="demixel-card" id="aiDemixelCard" data-i18n-title="title_auto_grid" title="AI veya bulanık büyütülmüş piksel art için gerçek gridi otomatik algılar">
+                                <input type="checkbox" id="autoGridToggle">
+                                <div class="demixel-card-top">
+                                    <span class="demixel-icon"><i class="fas fa-wand-magic-sparkles"></i></span>
+                                    <div class="demixel-copy">
+                                        <span class="demixel-title" data-i18n="demixel_title">AI De-Mixel</span>
+                                        <span class="demixel-sub" data-i18n="demixel_sub">Gerçek piksel gridini otomatik bulur</span>
+                                    </div>
+                                    <div class="demixel-right">
+                                        <span class="demixel-state-pill" id="aiDemixelStatePill" data-i18n="demixel_off">Kapalı</span>
+                                        <div class="toggle-switch"></div>
+                                    </div>
+                                </div>
+                                <div id="autoGridBadge" class="auto-grid-badge hidden"></div>
+                            </label>
+
+                            <div id="manualSizeGroup" class="manual-size-group">
+                                <div class="control-row">
+                                    <label><span data-i18n="lbl_block_size">Blok Boyutu</span> <span class="ctrl-val" id="pixelSizeValue">8px</span></label>
+                                    <input type="range" class="ctrl-slider" id="pixelSize" min="1" max="32" value="8">
+                                </div>
+                                <div class="control-row grid-3">
+                                    <div>
+                                        <label data-i18n="lbl_target_w">Hedef W</label>
+                                        <input type="number" class="ctrl-number" id="targetWidth" min="4" max="512" data-i18n-placeholder="ph_auto" placeholder="Oto">
+                                    </div>
+                                    <div>
+                                        <label data-i18n="lbl_target_h">Hedef H</label>
+                                        <input type="number" class="ctrl-number" id="targetHeight" min="4" max="512" data-i18n-placeholder="ph_auto" placeholder="Oto">
+                                    </div>
+                                    <div>
+                                        <label data-i18n="lbl_fit_mode">Sığdır</label>
+                                        <select class="ctrl-select" id="fitMode">
+                                            <option value="contain" selected data-i18n="opt_fit_contain">Sığdır</option>
+                                            <option value="cover" data-i18n="opt_fit_cover">Kapla</option>
+                                            <option value="stretch" data-i18n="opt_fit_stretch">Uzat</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="control-row">
+                                <label data-i18n="lbl_output_mode">Çıktı Modu</label>
+                                <select class="ctrl-select" id="outputMode">
+                                    <option value="native" selected data-i18n="opt_output_native">1:1 Native (Oyun Motoru)</option>
+                                    <option value="upscaled" data-i18n="opt_output_upscaled">Büyütülmüş (Önizleme)</option>
+                                </select>
+                            </div>
+                            <div class="control-row" id="scaleControlRow">
+                                <label><span data-i18n="lbl_output_scale">Çıktı Ölçeği</span> <span class="ctrl-val" id="resolutionValue">1x</span></label>
+                                <input type="range" class="ctrl-slider" id="resolution" min="1" max="8" value="1">
+                            </div>
+                        </section>
+
+                        <!-- Style & Palette (Core) -->
+                        <section class="panel-section">
+                            <div class="section-title"><i class="fas fa-palette"></i> <span data-i18n="sec_style_palette">Stil & Palet</span></div>
+                            <div class="preset-grid preset-grid-compact">
+                                <button class="preset-chip active" data-preset="classic">
+                                    <span class="preset-dot" style="background:linear-gradient(135deg,#3ECFB2,#29adff)"></span> <span data-i18n="preset_classic">Klasik</span>
+                                </button>
+                                <button class="preset-chip" data-preset="retro">
+                                    <span class="preset-dot" style="background:linear-gradient(135deg,#9B7EF5,#ff004d)"></span> Retro
+                                </button>
+                                <button class="preset-chip" data-preset="pico8">
+                                    <span class="preset-dot" style="background:linear-gradient(135deg,#ff004d,#ffec27)"></span> PICO-8
+                                </button>
+                                <button class="preset-chip" data-preset="gameboy">
+                                    <span class="preset-dot" style="background:linear-gradient(135deg,#8bac0f,#306230)"></span> Game Boy
+                                </button>
+                            </div>
+                            <details class="preset-more" id="morePresetsDetails">
+                                <summary><span data-i18n="presets_more">Diğer 6 Preset</span> <i class="fas fa-chevron-down"></i></summary>
+                                <div class="preset-grid preset-grid-compact preset-grid-extra">
+                                    <button class="preset-chip" data-preset="modern">
+                                        <span class="preset-dot" style="background:linear-gradient(135deg,#73eff7,#38b764)"></span> <span data-i18n="preset_modern">Modern</span>
+                                    </button>
+                                    <button class="preset-chip" data-preset="nes">
+                                        <span class="preset-dot" style="background:linear-gradient(135deg,#d82800,#3cbcfc)"></span> NES
+                                    </button>
+                                    <button class="preset-chip" data-preset="cga">
+                                        <span class="preset-dot" style="background:linear-gradient(135deg,#55ffff,#ff55ff)"></span> CGA
+                                    </button>
+                                    <button class="preset-chip" data-preset="sweetie16">
+                                        <span class="preset-dot" style="background:linear-gradient(135deg,#ef7d57,#41a6f6)"></span> Sweetie 16
+                                    </button>
+                                    <button class="preset-chip" data-preset="endesga32">
+                                        <span class="preset-dot" style="background:linear-gradient(135deg,#e43b44,#feae34)"></span> Endesga 32
+                                    </button>
+                                    <button class="preset-chip" data-preset="playdate">
+                                        <span class="preset-dot" style="background:linear-gradient(135deg,#f7f3e3,#312f28)"></span> Playdate 1-bit
+                                    </button>
+                                </div>
+                            </details>
+
+                            <div class="control-row" style="margin-top:12px">
+                                <label data-i18n="lbl_builtin_palette">Hazır Palet</label>
+                                <div class="palette-select-row">
+                                    <select class="ctrl-select" id="paletteSelect">
+                                        <option value="" selected data-i18n="opt_pal_auto">Otomatik (Kuantize)</option>
+                                        <option value="gameboy">Game Boy (4)</option>
+                                        <option value="gameboy-pocket">Game Boy Pocket (4)</option>
+                                        <option value="playdate">Playdate 1-bit (2)</option>
+                                        <option value="cga">CGA (4)</option>
+                                        <option value="pico8">PICO-8 (16)</option>
+                                        <option value="sweetie16">Sweetie 16 (16)</option>
+                                        <option value="db16">DawnBringer 16 (16)</option>
+                                        <option value="c64">Commodore 64 (16)</option>
+                                        <option value="zxspectrum">ZX Spectrum (15)</option>
+                                        <option value="endesga32">Endesga 32 (32)</option>
+                                        <option value="db32">DawnBringer 32 (32)</option>
+                                        <option value="nes">NES 2C02 (54)</option>
+                                        <option value="endesga64">Endesga 64 (64)</option>
+                                    </select>
+                                    <button type="button" class="btn-xs palette-upload-btn" id="paletteFileBtn" title=".gpl / .hex / .pal">
+                                        <i class="fas fa-upload"></i>
+                                    </button>
+                                    <input type="file" id="paletteFileInput" accept=".gpl,.hex,.pal,.txt" style="display:none">
+                                </div>
+                                <div id="customPaletteBadge" class="custom-palette-badge hidden">
+                                    <span id="customPaletteText"></span>
+                                    <button type="button" class="btn-xs" id="clearCustomPaletteBtn" style="height:22px;padding:0 7px">×</button>
+                                </div>
+                            </div>
+                            <div class="control-row" id="paletteSizeRow">
+                                <label><span data-i18n="lbl_palette_size">Palet Boyutu</span> <span class="ctrl-val" id="colorReductionValue">16</span></label>
+                                <input type="range" class="ctrl-slider" id="colorReduction" min="2" max="256" value="16">
+                            </div>
+
+                            <div class="control-row bg-control-stack">
+                                <div class="bg-main-row">
+                                    <div style="flex:1;min-width:0">
+                                        <label data-i18n="lbl_bg_mode">Arka Plan Sil</label>
+                                        <select class="ctrl-select" id="bgMode">
+                                            <option value="keep" selected data-i18n="opt_bg_keep">Korunur</option>
+                                            <option value="flood" data-i18n="opt_bg_flood">Kenar Flood-Fill</option>
+                                            <option value="checkerboard" data-i18n="opt_bg_checker">Dama Tahtası (Sahte PNG)</option>
+                                            <option value="chroma" data-i18n="opt_bg_chroma">Chroma Key (Yeşil Ekran)</option>
+                                            <option value="corners" data-i18n="opt_bg_corners">Köşe Rengi (Global)</option>
+                                        </select>
+                                    </div>
+                                    <div class="color-col" id="bgKeyColorWrap">
+                                        <label data-i18n="lbl_bg_color">Renk</label>
+                                        <input type="color" class="color-swatch-input" id="bgKeyColor" value="#00ff00" data-i18n-title="title_chroma_color" title="Chroma Key Rengi">
+                                    </div>
+                                </div>
+                                <div id="bgToleranceWrap" style="margin-top:10px">
+                                    <label><span data-i18n="lbl_bg_tolerance">Tolerans</span> <span class="ctrl-val" id="bgToleranceValue">24</span></label>
+                                    <input type="range" class="ctrl-slider" id="bgTolerance" min="1" max="80" value="24">
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Collapsible Accordion 1: Color & Dithering -->
+                        <details class="ux-accordion" id="accColorDither">
+                            <summary class="ux-accordion-head">
+                                <span class="ux-acc-title"><i class="fas fa-fill-drip"></i> <span data-i18n="sec_color_dither">Renk & Dithering</span></span>
+                                <span class="ux-acc-meta">
+                                    <span class="ux-acc-badge hidden" id="accDitherBadge"></span>
+                                    <i class="fas fa-chevron-down ux-acc-chevron"></i>
+                                </span>
+                            </summary>
+                            <div class="ux-accordion-body">
+                                <div class="control-row grid-2">
+                                    <div id="quantAlgoWrap">
+                                        <label data-i18n="lbl_quantization">Kuantizasyon</label>
+                                        <select class="ctrl-select" id="colorAlgorithm">
+                                            <option value="kmeans">K-Means</option>
+                                            <option value="octree">Octree</option>
+                                            <option value="median">Median Cut</option>
+                                            <option value="popularity">Popularity</option>
+                                            <option value="uniform">Uniform</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label data-i18n="lbl_color_space">Renk Uzayı</label>
+                                        <select class="ctrl-select" id="colorSpace">
+                                            <option value="oklab" selected data-i18n="opt_cs_oklab">OKLab (Algısal)</option>
+                                            <option value="rgb">sRGB</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="control-row">
+                                    <label data-i18n="dithering">Dithering</label>
+                                    <select class="ctrl-select" id="ditherMode">
+                                        <option value="none" selected data-i18n="opt_dither_none">Kapalı</option>
+                                        <option value="bayer4" data-i18n="opt_dither_bayer4">Bayer 4×4 (Animasyon Dostu)</option>
+                                        <option value="bayer2">Bayer 2×2</option>
+                                        <option value="bayer8">Bayer 8×8</option>
+                                        <option value="floyd-steinberg">Floyd-Steinberg</option>
+                                        <option value="atkinson">Atkinson (Retro 1-bit)</option>
+                                    </select>
+                                </div>
+                                <div class="control-row" id="ditherStrengthRow">
+                                    <label><span data-i18n="lbl_dither_strength">Dither Gücü</span> <span class="ctrl-val" id="ditherStrengthValue">100%</span></label>
+                                    <input type="range" class="ctrl-slider" id="ditherStrength" min="0" max="100" value="100">
+                                </div>
+                                <div class="control-row">
+                                    <label><span data-i18n="lbl_alpha_threshold">Alpha Eşiği (Binary)</span> <span class="ctrl-val" id="alphaThresholdValue">128</span></label>
+                                    <input type="range" class="ctrl-slider" id="alphaThreshold" min="0" max="255" value="128">
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- Collapsible Accordion 2: Image Filters -->
+                        <details class="ux-accordion" id="accFilters">
+                            <summary class="ux-accordion-head">
+                                <span class="ux-acc-title"><i class="fas fa-sliders-h"></i> <span data-i18n="sec_filters">Filtreler</span></span>
+                                <span class="ux-acc-meta">
+                                    <span class="ux-acc-badge hidden" id="accFiltersBadge"></span>
+                                    <i class="fas fa-chevron-down ux-acc-chevron"></i>
+                                </span>
+                            </summary>
+                            <div class="ux-accordion-body">
+                                <div class="control-row">
+                                    <label><span data-i18n="lbl_contrast">Kontrast</span> <span class="ctrl-val" id="contrastValue">0%</span></label>
+                                    <input type="range" class="ctrl-slider" id="contrast" min="-50" max="100" value="0">
+                                </div>
+                                <div class="control-row">
+                                    <label><span data-i18n="lbl_saturation">Doygunluk</span> <span class="ctrl-val" id="saturationValue">100%</span></label>
+                                    <input type="range" class="ctrl-slider" id="saturation" min="0" max="200" value="100">
+                                </div>
+                                <div class="control-row">
+                                    <label><span data-i18n="lbl_sharpening">Keskinlik</span> <span class="ctrl-val" id="sharpeningValue">0%</span></label>
+                                    <input type="range" class="ctrl-slider" id="sharpening" min="0" max="100" value="0">
+                                </div>
+                                <div class="control-row">
+                                    <label><span data-i18n="lbl_brightness">Parlaklık</span> <span class="ctrl-val" id="brightnessValue">0%</span></label>
+                                    <input type="range" class="ctrl-slider" id="brightness" min="-50" max="50" value="0">
+                                </div>
+                            </div>
+                        </details>
+
+                        <!-- Collapsible Accordion 3: Cleanup & Advanced -->
+                        <details class="ux-accordion" id="accCleanup">
+                            <summary class="ux-accordion-head">
+                                <span class="ux-acc-title"><i class="fas fa-broom"></i> <span data-i18n="sec_cleanup_adv">Temizlik & Gelişmiş</span></span>
+                                <span class="ux-acc-meta">
+                                    <span class="ux-acc-badge hidden" id="accCleanupBadge"></span>
+                                    <i class="fas fa-chevron-down ux-acc-chevron"></i>
+                                </span>
+                            </summary>
+                            <div class="ux-accordion-body">
+                                <label class="toggle-row">
+                                    <input type="checkbox" id="cleanOrphans">
+                                    <div class="toggle-switch"></div>
+                                    <span data-i18n="toggle_orphans">Tekil Piksel Temizliği (Orphans)</span>
+                                </label>
+                                <label class="toggle-row">
+                                    <input type="checkbox" id="pixelPerfect">
+                                    <div class="toggle-switch"></div>
+                                    <span data-i18n="toggle_pixel_perfect">Jaggies Temizliği (Pixel-Perfect)</span>
+                                </label>
+                                <div class="toggle-row outline-toggle-row">
+                                    <label class="toggle-row">
+                                        <input type="checkbox" id="outlineEnabled">
+                                        <div class="toggle-switch"></div>
+                                        <span data-i18n="toggle_outline">1px Dış Hat (Outline)</span>
+                                    </label>
+                                    <input type="color" class="color-swatch-input color-swatch-sm" id="outlineColor" value="#140c1c">
+                                </div>
+                                <label class="toggle-row" id="edgeControlRow">
+                                    <input type="checkbox" id="edgeEnhancement">
+                                    <div class="toggle-switch"></div>
+                                    <span data-i18n="toggle_edge">Kenar Belirginleştirme (Büyütülmüş)</span>
+                                </label>
+                                <label class="toggle-row">
+                                    <input type="checkbox" id="livePreviewToggle" checked>
+                                    <div class="toggle-switch"></div>
+                                    <span data-i18n="toggle_live_preview">Canlı Önizleme (Worker)</span>
+                                </label>
+                            </div>
+                        </details>
+                    </div>
+
+                    <!-- Sticky Primary CTA & Settings I/O -->
+                    <div class="controls-footer">
+                        <button id="processBtn" class="btn-generate">
+                            <i class="fas fa-wand-magic-sparkles"></i>
+                            Pixel Art Oluştur
+                        </button>
+                        <div class="settings-io-row">
+                            <button type="button" class="btn-xs" id="exportSettingsBtn"><i class="fas fa-file-export"></i> <span data-i18n="btn_export_cfg">Ayar JSON</span></button>
+                            <button type="button" class="btn-xs" id="importSettingsBtn"><i class="fas fa-file-import"></i> <span data-i18n="btn_import_cfg">Ayar Yükle</span></button>
+                            <button type="button" class="btn-xs" id="resetSettingsBtn" data-i18n-title="btn_reset_cfg" title="Sıfırla"><i class="fas fa-rotate-left"></i> <span data-i18n="btn_reset_cfg">Sıfırla</span></button>
+                            <input type="file" id="importSettingsInput" accept=".json" style="display:none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT PANEL: Preview -->
+                <div class="panel preview-panel">
+                    <div class="preview-header">
+                        <div class="preview-tabs">
+                            <button class="prev-tab active" data-view="split" data-i18n="prev_compare">Karşılaştır</button>
+                            <button class="prev-tab" data-view="original" data-i18n="prev_original">Orijinal</button>
+                            <button class="prev-tab" data-view="result" data-i18n="prev_result">Sonuç</button>
+                            <button class="prev-tab" id="prevTabEdit" data-view="edit"><i class="fas fa-pen-nib"></i> <span data-i18n="prev_edit">Düzenle</span></button>
+                        </div>
+                        <div class="preview-tools">
+                            <select class="ctrl-select preview-zoom-select" id="previewZoom" title="Zoom">
+                                <option value="auto" selected data-i18n="opt_zoom_auto">Zoom: Oto</option>
+                                <option value="1">1×</option>
+                                <option value="2">2×</option>
+                                <option value="4">4×</option>
+                                <option value="8">8×</option>
+                                <option value="16">16×</option>
+                            </select>
+                            <button type="button" class="btn-xs" id="gridOverlayToggle" title="1px Pixel Grid">
+                                <i class="fas fa-border-all"></i> <span data-i18n="btn_grid">Izgara</span>
+                            </button>
+                            <div class="preview-info" id="previewInfo"></div>
+                        </div>
+                    </div>
+
+                    <!-- Live AI De-Mixel Status Banner (unmistakable visual confirmation when active) -->
+                    <div class="ai-active-banner hidden" id="aiActiveBanner">
+                        <div class="ai-banner-left">
+                            <span class="ai-live-pill"><span class="ai-live-dot"></span> <span data-i18n="demixel_banner_title">AI De-Mixel Aktif</span></span>
+                            <span class="ai-banner-detail" id="aiBannerDetail" data-i18n="demixel_waiting">Görsel yüklendiğinde gerçek piksel gridi otomatik kurtarılır</span>
+                            <span class="ai-banner-chip hidden" id="aiBannerBgTag"></span>
+                        </div>
+                        <button type="button" class="btn-xs ai-banner-off-btn" id="aiBannerDisableBtn" data-i18n="demixel_turn_off">Kapat</button>
+                    </div>
+
+                    <!-- Conflict guard banner (protects manual edits from slider regen) -->
+                    <div class="edit-dirty-banner hidden" id="editDirtyBanner">
+                        <span class="edit-dirty-text"><i class="fas fa-triangle-exclamation"></i> <span data-i18n="ed_dirty_msg">Ayarlar değişti. Yeniden oluşturursanız manuel rötuşlarınız silinir.</span></span>
+                        <div class="edit-dirty-actions">
+                            <button type="button" class="btn-xs btn-warn" id="editApplyRegenBtn" data-i18n="ed_apply_regen">Yeniden Oluştur</button>
+                            <button type="button" class="btn-xs" id="editKeepManualBtn" data-i18n="ed_keep_manual">Rötuşları Koru</button>
+                        </div>
+                    </div>
+
+                    <!-- Retouch Editor Toolbar (Phase 1) -->
+                    <div class="editor-toolbar hidden" id="editorToolbar">
+                        <div class="ed-tool-group">
+                            <button type="button" class="ed-tool-btn active" data-edit-tool="pencil" data-i18n-title="ed_tool_pencil" title="Kalem (B)"><i class="fas fa-pencil"></i></button>
+                            <button type="button" class="ed-tool-btn" data-edit-tool="eraser" data-i18n-title="ed_tool_eraser" title="Silgi (E)"><i class="fas fa-eraser"></i></button>
+                            <button type="button" class="ed-tool-btn" data-edit-tool="eyedropper" data-i18n-title="ed_tool_eyedropper" title="Damlalık (I / Alt+Tık)"><i class="fas fa-eye-dropper"></i></button>
+                            <button type="button" class="ed-tool-btn" data-edit-tool="bucket" data-i18n-title="ed_tool_bucket" title="Kova Doldur (G)"><i class="fas fa-fill-drip"></i></button>
+                            <button type="button" class="ed-tool-btn" data-edit-tool="replace" data-i18n-title="ed_tool_replace" title="Global Renk Değiştir (Shift+G)"><i class="fas fa-wand-magic"></i></button>
+                        </div>
+                        <div class="ed-sep"></div>
+                        <div class="ed-tool-group">
+                            <button type="button" class="ed-tool-btn" id="editorMirrorBtn" data-i18n-title="ed_tool_mirror" title="Yatay Ayna (M)"><i class="fas fa-left-right"></i></button>
+                        </div>
+                        <div class="ed-sep"></div>
+                        <div class="ed-tool-group ed-colors-group">
+                            <input type="color" class="color-swatch-input color-swatch-sm" id="editorPrimaryColor" value="#ff004d" data-i18n-title="ed_primary_color" title="Sol Tık Rengi">
+                            <button type="button" class="ed-tool-btn ed-swap-btn" id="editorSwapColorBtn" data-i18n-title="ed_swap_colors" title="Renkleri Değiştir (X)"><i class="fas fa-right-left"></i></button>
+                            <input type="color" class="color-swatch-input color-swatch-sm" id="editorSecondaryColor" value="#140c1c" data-i18n-title="ed_secondary_color" title="Sağ Tık Rengi">
+                        </div>
+                        <div class="ed-sep"></div>
+                        <div class="ed-tool-group">
+                            <button type="button" class="ed-tool-btn" id="editorUndoBtn" disabled data-i18n-title="ed_undo" title="Geri Al (Ctrl+Z)"><i class="fas fa-undo"></i></button>
+                            <button type="button" class="ed-tool-btn" id="editorRedoBtn" disabled data-i18n-title="ed_redo" title="İleri Al (Ctrl+Y)"><i class="fas fa-redo"></i></button>
+                        </div>
+                        <div class="ed-sep"></div>
+                        <button type="button" class="btn-xs ed-variants-btn" id="editorVariantsToggle">
+                            <i class="fas fa-swatchbook"></i> <span data-i18n="ed_variants">Varyantlar</span>
+                        </button>
+                    </div>
+
+                    <!-- Active Palette Strip -->
+                    <div class="editor-palette-bar hidden" id="editorPaletteBar">
+                        <div class="editor-palette-strip" id="editorPaletteStrip"></div>
+                        <button type="button" class="ed-swatch ed-swatch-add" id="editorAddColorBtn" data-i18n-title="ed_add_color" title="Özel Renk Ekle">+</button>
+                        <input type="color" id="editorAddColorInput" value="#ffffff" style="display:none">
+                    </div>
+
+                    <!-- Phase 2: Palette Swap Variants & GPU Shaders Drawer -->
+                    <div class="editor-variants-panel hidden" id="editorVariantsPanel">
+                        <div class="variants-panel-head">
+                            <span class="variants-panel-title"><i class="fas fa-swatchbook"></i> <span data-i18n="ed_variants_title">Canlı Palet Takası & Varyantlar</span></span>
+                            <button type="button" class="btn-xs" id="resetRemapBtn"><i class="fas fa-rotate-left"></i> <span data-i18n="ed_reset_remap">Takası Sıfırla</span></button>
+                        </div>
+                        <div class="variant-remap-list" id="variantRemapList"></div>
+                        <div class="variants-save-row">
+                            <input type="text" class="ctrl-select variant-name-input" id="variantNameInput" data-i18n-placeholder="ed_variant_placeholder" placeholder="Varyant adı (örn: fire, poison)">
+                            <button type="button" class="btn-xs btn-teal-soft" id="saveVariantBtn"><i class="fas fa-bookmark"></i> <span data-i18n="ed_save_variant">Varyant Kaydet</span></button>
+                        </div>
+                        <div class="variants-list" id="variantsList"></div>
+                        <div class="variants-export-row">
+                            <button type="button" class="btn-xs" id="exportVariantsZipBtn"><i class="fas fa-file-zipper"></i> <span data-i18n="ed_export_variants_zip">Varyantları İndir (.zip)</span></button>
+                            <button type="button" class="btn-xs btn-teal-soft" id="exportShaderPackBtn"><i class="fas fa-microchip"></i> <span data-i18n="ed_export_shader_zip">Godot / Unity LUT Shader (.zip)</span></button>
+                        </div>
+                    </div>
+
+                    <div class="preview-area" id="previewArea">
+                        <div class="preview-empty" id="previewEmpty">
+                            <div class="empty-icon-wrap"><i class="fas fa-wand-magic-sparkles"></i></div>
+                            <h3 class="empty-title" data-i18n="empty_title">Pixel Art Çalışma Alanı</h3>
+                            <p data-i18n="preview_empty">Görsel yükleyin veya tek tıkla AI Mixel örneğini deneyin</p>
+                            <div class="empty-actions">
+                                <button type="button" class="btn-sm btn-primary" id="emptyUploadBtn">
+                                    <i class="fas fa-upload"></i> <span data-i18n="upload_main">Görsel Yükle</span>
+                                </button>
+                                <button type="button" class="btn-sm" id="emptySampleBtn">
+                                    <i class="fas fa-wand-magic-sparkles"></i> <span data-i18n="btn_try_sample">AI Mixel Örneğini Dene</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="split-view hidden" id="splitView">
+                            <div class="split-pane">
+                                <div class="split-label-row">
+                                    <span class="split-label" data-i18n="prev_original">Orijinal</span>
+                                    <span class="mode-pill mode-pill-muted hidden" id="origDimPill"></span>
+                                </div>
+                                <img id="originalImage" class="preview-img" alt="Original">
+                            </div>
+                            <div class="split-divider"></div>
+                            <div class="split-pane">
+                                <div class="split-label-row">
+                                    <span class="split-label">Pixel Art</span>
+                                    <span class="mode-pill hidden" id="pixelModePill"></span>
+                                </div>
+                                <div id="pixelCanvasWrap" style="position:relative;display:inline-block;line-height:0">
+                                    <canvas id="pixelCanvas" class="preview-img"></canvas>
+                                    <canvas id="pixelGridOverlay" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none"></canvas>
+                                    <canvas id="pixelHoverOverlay" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Editor Coordinate / Color Status Bar -->
+                    <div class="editor-status-bar hidden" id="editorStatusBar">
+                        <span id="editorStatusText"></span>
+                    </div>
+
+                    <!-- Action bar -->
+                    <div class="action-bar hidden" id="actionBar">
+                        <div class="action-left">
+                            <div class="img-stats" id="imgStats"></div>
+                        </div>
+                        <div class="action-right">
+                            <button class="btn-action" id="copyBtn">
+                                <i class="fas fa-copy"></i> <span data-i18n="btn_copy">Kopyala</span>
+                            </button>
+                            <div class="download-group">
+                                <button class="btn-download" id="downloadBtn">
+                                    <i class="fas fa-download"></i> <span data-i18n="btn_download">İndir</span>
+                                </button>
+                                <div class="dl-format-row">
+                                    <label class="fmt-chip active" data-fmt="png">
+                                        <input type="radio" name="dlFormat" value="png" checked> PNG
+                                    </label>
+                                    <label class="fmt-chip" data-fmt="webp">
+                                        <input type="radio" name="dlFormat" value="webp"> WebP
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: ANIMATE -->
+        <div class="tab-content hidden" id="tab-animate">
+            <div class="workspace single-panel">
+                <div class="panel full-panel">
+                    <div class="tab-hero">
+                        <div class="tab-title"><i class="fas fa-film"></i> <span data-i18n="anim_title">Animasyon Editörü</span></div>
+                        <p class="panel-desc" data-i18n="anim_desc">GIF, MP4/WebM video veya kare dizisi yükleyin — tüm kareleri tek ortak paletle pixel art'a dönüştürün, GIF veya motor paketi olarak kaydedin.</p>
+                    </div>
+
+                    <div class="anim-workspace">
+                        <!-- Source -->
+                        <div class="anim-source-row">
+                            <div class="anim-drop-zone" id="animDropZone">
+                                <i class="fas fa-film"></i>
+                                <p data-i18n="anim_drop">GIF, MP4/WebM video veya kare görselleri sürükleyin</p>
+                                <div class="anim-drop-btns">
+                                    <button type="button" class="btn-sm btn-primary" id="animGifBtn">
+                                        <i class="fas fa-file-image"></i> <span data-i18n="anim_load_gif">GIF Yükle</span>
+                                    </button>
+                                    <button type="button" class="btn-sm btn-primary" id="animVideoBtn">
+                                        <i class="fas fa-video"></i> <span data-i18n="anim_load_video">Video (MP4/WebM)</span>
+                                    </button>
+                                    <button type="button" class="btn-sm" id="animFramesBtn">
+                                        <i class="fas fa-images"></i> <span data-i18n="anim_load_frames">Kareler Yükle</span>
+                                    </button>
+                                    <button type="button" class="btn-sm" id="animTrySampleBtn">
+                                        <i class="fas fa-wand-magic-sparkles"></i> <span data-i18n="btn_try_anim_sample">Örnek Animasyon Dene</span>
+                                    </button>
+                                </div>
+                                <input type="file" id="animGifInput" accept="image/gif">
+                                <input type="file" id="animVideoInput" accept="video/mp4,video/webm,video/quicktime,video/*">
+                                <input type="file" id="animFramesInput" accept="image/*" multiple>
+                            </div>
+
+                            <div class="anim-settings-col">
+                                <div class="section-title"><i class="fas fa-cog"></i> <span data-i18n="anim_settings">Animasyon Ayarları</span></div>
+                                <label class="demixel-card demixel-compact" id="animAutoGridCard">
+                                    <input type="checkbox" id="animAutoGrid">
+                                    <div class="demixel-card-top">
+                                        <span class="demixel-icon"><i class="fas fa-wand-magic-sparkles"></i></span>
+                                        <div class="demixel-copy">
+                                            <span class="demixel-title" data-i18n="toggle_auto_grid">Otomatik Grid (De-Mixel / AI)</span>
+                                        </div>
+                                        <div class="demixel-right">
+                                            <span class="demixel-state-pill" id="animAutoGridPill" data-i18n="demixel_off">Kapalı</span>
+                                            <div class="toggle-switch"></div>
+                                        </div>
+                                    </div>
+                                </label>
+                                <div class="control-row" id="animPixelSizeRow">
+                                    <label><span data-i18n="anim_pixel_size">Piksel Boyutu</span> <span class="ctrl-val" id="animPixelSizeValue">8px</span></label>
+                                    <input type="range" class="ctrl-slider" id="animPixelSize" min="1" max="32" value="8">
+                                </div>
+                                <div class="control-row grid-2" id="animTargetRow">
+                                    <div>
+                                        <label data-i18n="lbl_target_w">Hedef W</label>
+                                        <input type="number" class="ctrl-number" id="animTargetWidth" min="4" max="512" data-i18n-placeholder="ph_auto" placeholder="Oto">
+                                    </div>
+                                    <div>
+                                        <label data-i18n="lbl_target_h">Hedef H</label>
+                                        <input type="number" class="ctrl-number" id="animTargetHeight" min="4" max="512" data-i18n-placeholder="ph_auto" placeholder="Oto">
+                                    </div>
+                                </div>
+                                <div class="control-row anim-pal-bg-grid">
+                                    <div>
+                                        <label data-i18n="lbl_builtin_palette">Hazır Palet</label>
+                                        <select class="ctrl-select" id="animPaletteSelect">
+                                            <option value="" selected data-i18n="opt_pal_auto_short">Otomatik</option>
+                                            <option value="gameboy">Game Boy</option>
+                                            <option value="pico8">PICO-8</option>
+                                            <option value="sweetie16">Sweetie 16</option>
+                                            <option value="endesga32">Endesga 32</option>
+                                            <option value="nes">NES 2C02</option>
+                                            <option value="cga">CGA</option>
+                                            <option value="playdate">Playdate</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label data-i18n="lbl_bg_mode">Arka Plan Sil</label>
+                                        <select class="ctrl-select" id="animBgMode">
+                                            <option value="keep" selected data-i18n="opt_bg_keep">Korunur</option>
+                                            <option value="flood">Flood-Fill</option>
+                                            <option value="checkerboard" data-i18n="opt_bg_checker_short">Dama Tahtası</option>
+                                            <option value="chroma">Chroma Key</option>
+                                            <option value="corners" data-i18n="opt_bg_corners_short">Köşe Rengi</option>
+                                        </select>
+                                    </div>
+                                    <div class="color-col">
+                                        <label data-i18n="lbl_bg_color">Renk</label>
+                                        <input type="color" class="color-swatch-input" id="animBgColor" value="#00ff00" data-i18n-title="title_chroma_color" title="Chroma Key Rengi">
+                                    </div>
+                                </div>
+                                <div class="control-row">
+                                    <label><span data-i18n="anim_fps">FPS</span> <span class="ctrl-val" id="animFpsValue">12</span></label>
+                                    <input type="range" class="ctrl-slider" id="animFps" min="1" max="50" value="12">
+                                </div>
+                                <div class="control-row">
+                                    <label><span data-i18n="anim_colors">Renk Sayısı</span> <span class="ctrl-val" id="animColorsValue">16</span></label>
+                                    <input type="range" class="ctrl-slider" id="animColors" min="2" max="256" value="16">
+                                </div>
+                                <div class="control-row">
+                                    <label><span data-i18n="anim_scale">Ölçek</span> <span class="ctrl-val" id="animScaleValue">1x</span></label>
+                                    <input type="range" class="ctrl-slider" id="animScale" min="1" max="8" value="1">
+                                </div>
+                                <label class="toggle-row">
+                                    <input type="checkbox" id="animDithering">
+                                    <div class="toggle-switch"></div>
+                                    <span data-i18n="dithering">Dithering</span>
+                                </label>
+                                <label class="toggle-row">
+                                    <input type="checkbox" id="animLoopCheck" checked>
+                                    <div class="toggle-switch"></div>
+                                    <span data-i18n="anim_loop">Döngü</span>
+                                </label>
+                                <button class="btn-generate" id="animProcessBtn" disabled style="margin-top:0.75rem">
+                                    <i class="fas fa-wand-magic-sparkles"></i> <span data-i18n="anim_process">Animasyonu Dönüştür</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Video trim & frame extractor panel -->
+                        <div class="anim-video-panel hidden" id="animVideoPanel">
+                            <div class="anim-video-preview-col">
+                                <video id="animVideoPreview" class="anim-video-preview" controls muted playsinline></video>
+                                <div class="video-meta-info" id="videoMetaInfo"></div>
+                            </div>
+                            <div class="anim-video-controls-col">
+                                <div class="section-title"><i class="fas fa-scissors"></i> <span data-i18n="video_extract_title">Video Kare Çıkarıcı (MP4 / WebM)</span></div>
+                                <div class="video-trim-grid">
+                                    <div>
+                                        <label data-i18n="video_start_sec">Başlangıç (sn)</label>
+                                        <div class="video-trim-input">
+                                            <input type="number" class="ctrl-number" id="videoStartSec" min="0" step="0.1" value="0">
+                                            <button type="button" class="btn-xs" id="videoMarkStartBtn" data-i18n-title="title_mark_frame" title="Mevcut kareyi seç"><i class="fas fa-crosshairs"></i></button>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label data-i18n="video_end_sec">Bitiş (sn)</label>
+                                        <div class="video-trim-input">
+                                            <input type="number" class="ctrl-number" id="videoEndSec" min="0.1" step="0.1" value="2">
+                                            <button type="button" class="btn-xs" id="videoMarkEndBtn" data-i18n-title="title_mark_frame" title="Mevcut kareyi seç"><i class="fas fa-crosshairs"></i></button>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label data-i18n="video_fps">Örnekleme FPS</label>
+                                        <input type="number" class="ctrl-number" id="videoExtractFps" min="1" max="30" value="12">
+                                    </div>
+                                    <div>
+                                        <label data-i18n="video_max_frames">Maks Kare</label>
+                                        <input type="number" class="ctrl-number" id="videoMaxFrames" min="2" max="120" value="48">
+                                    </div>
+                                </div>
+                                <div class="video-plan-info" id="videoPlanInfo"></div>
+                                <div class="video-action-row">
+                                    <button type="button" class="btn-sm btn-primary" id="videoExtractBtn">
+                                        <i class="fas fa-film"></i> <span data-i18n="video_extract_btn">Kareleri Çıkar</span>
+                                    </button>
+                                    <button type="button" class="btn-xs" id="videoCloseBtn">
+                                        <i class="fas fa-times"></i> <span data-i18n="video_close_btn">Kapat</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Frame strip -->
+                        <div class="anim-frames-section" id="animFramesSection" style="display:none">
+                            <div class="anim-frames-header">
+                                <span class="section-title"><i class="fas fa-layer-group"></i> <span data-i18n="anim_frames">Kareler</span> <span class="frame-count-badge" id="animFrameCount">0</span></span>
+                                <div class="anim-strip-actions">
+                                    <button class="btn-xs" id="animAddFrameBtn"><i class="fas fa-plus"></i> <span data-i18n="add_frame">Kare Ekle</span></button>
+                                    <button class="btn-xs" id="animClearBtn"><i class="fas fa-trash"></i> <span data-i18n="clear">Temizle</span></button>
+                                    <input type="file" id="animAddFrameInput" accept="image/*" multiple style="display:none">
+                                </div>
+                            </div>
+                            <div class="anim-strip" id="animStrip"></div>
+                        </div>
+
+                        <!-- Preview + export -->
+                        <div class="anim-preview-section hidden" id="animPreviewSection">
+                            <div class="anim-preview-main">
+                                <div class="anim-canvas-wrap">
+                                    <canvas id="animPreviewCanvas" class="anim-canvas"></canvas>
+                                </div>
+                                <div class="anim-playback">
+                                    <button class="anim-ctrl-btn" id="animPlayBtn"><i class="fas fa-play"></i></button>
+                                    <button class="anim-ctrl-btn" id="animPrevBtn"><i class="fas fa-step-backward"></i></button>
+                                    <button class="anim-ctrl-btn" id="animNextBtn"><i class="fas fa-step-forward"></i></button>
+                                    <span class="anim-frame-indicator" id="animFrameIndicator">1 / 1</span>
+                                </div>
+                            </div>
+                            <div class="anim-export-col">
+                                <div class="section-title"><i class="fas fa-file-export"></i> <span data-i18n="export">Export</span></div>
+                                <div class="anim-export-cards">
+                                    <button class="anim-export-btn" id="animExportGif">
+                                        <i class="fas fa-file-image"></i>
+                                        <span>GIF</span>
+                                        <small data-i18n="anim_gif_desc">Animasyonlu GIF</small>
+                                    </button>
+                                    <button class="anim-export-btn" id="animExportSheet">
+                                        <i class="fas fa-th"></i>
+                                        <span>Sprite Sheet</span>
+                                        <small data-i18n="anim_sheet_desc">Yatay atlas PNG</small>
+                                    </button>
+                                    <button class="anim-export-btn" id="animExportFrames">
+                                        <i class="fas fa-images"></i>
+                                        <span>PNG Frames</span>
+                                        <small data-i18n="anim_frames_desc">Tek ZIP içinde PNG kareler</small>
+                                    </button>
+                                    <button class="anim-export-btn anim-aseprite-btn" id="animExportAseprite">
+                                        <i class="fas fa-pen-nib"></i>
+                                        <span>.aseprite</span>
+                                        <small data-i18n="anim_aseprite_desc">Aseprite Paketi</small>
+                                    </button>
+                                </div>
+                                <div class="aseprite-note" id="asepriteNote" style="display:none">
+                                    <i class="fas fa-info-circle"></i>
+                                    <p data-i18n="aseprite_note">Tarayıcı güvenlik kısıtlamaları nedeniyle ikili .aseprite formatı doğrudan yazılamaz. Bunun yerine sprite sheet PNG + Aseprite'e import talimatları içeren JSON dosyası indirilir.</p>
+                                </div>
+                                <div class="anim-json-preview hidden" id="animJsonPreview">
+                                    <div class="code-block-wrap">
+                                        <div class="code-header">
+                                            <span>aseprite-import.json</span>
+                                            <button class="btn-xs" id="copyAseBtn"><i class="fas fa-copy"></i></button>
+                                        </div>
+                                        <pre class="code-block" id="aseJsonContent" style="max-height:200px"></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: SPRITE SHEET -->
+        <div class="tab-content hidden" id="tab-spritesheet">
+            <div class="workspace single-panel">
+                <div class="panel full-panel">
+                    <div class="tab-hero">
+                        <div class="tab-title"><i class="fas fa-th"></i> <span data-i18n="sprite_title">Sprite Sheet Oluşturucu</span></div>
+                        <p class="panel-desc" data-i18n="sprite_desc">Birden fazla görsel yükleyerek otomatik sprite sheet oluşturun. Unity, Godot ve diğer oyun motorlarıyla uyumlu atlas çıktısı.</p>
+                    </div>
+
+                    <div class="sprite-workspace">
+                        <!-- Drop zone -->
+                        <div class="sprite-upload-zone" id="spriteUploadZone">
+                            <i class="fas fa-images"></i>
+                            <p data-i18n="sprite_drop">Birden fazla görsel seçin veya sürükleyin</p>
+                            <button type="button" class="btn-sm">
+                                <i class="fas fa-plus"></i> <span data-i18n="sprite_add_img">Görsel Ekle</span>
+                            </button>
+                            <input type="file" id="spriteFileInput" accept="image/*" multiple>
+                        </div>
+
+                        <!-- Sprite settings -->
+                        <div class="sprite-settings">
+                            <div class="sprite-config">
+                                <div class="config-group">
+                                    <label data-i18n="sprite_layout">Paketleme (Layout)</label>
+                                    <select class="ctrl-select" id="spriteLayout">
+                                        <option value="maxrects" selected data-i18n="opt_layout_maxrects">MaxRects (Sıkı)</option>
+                                        <option value="grid" data-i18n="opt_layout_grid">Grid (Izgara)</option>
+                                        <option value="rows" data-i18n="opt_layout_rows">Yatay Şerit</option>
+                                    </select>
+                                </div>
+                                <div class="config-group">
+                                    <label data-i18n="sprite_cols">Sütun Sayısı</label>
+                                    <input type="number" class="ctrl-number" id="spriteCols" value="4" min="1" max="32">
+                                </div>
+                                <div class="config-group">
+                                    <label data-i18n="sprite_frame_size">Hedef Sprite Boyutu (px)</label>
+                                    <input type="number" class="ctrl-number" id="spriteFrameSize" value="32" min="8" max="256" step="4">
+                                </div>
+                                <div class="config-group">
+                                    <label data-i18n="sprite_padding">Boşluk (px)</label>
+                                    <input type="number" class="ctrl-number" id="spritePadding" value="2" min="0" max="32">
+                                </div>
+                                <div class="config-group">
+                                    <label data-i18n="sprite_extrude">Extrude (px)</label>
+                                    <input type="number" class="ctrl-number" id="spriteExtrude" value="1" min="0" max="8">
+                                </div>
+                                <div class="config-group">
+                                    <label data-i18n="sprite_pivot">Pivot</label>
+                                    <select class="ctrl-select" id="spritePivot">
+                                        <option value="0.5,1" selected data-i18n="opt_pivot_bottom">Alt-Orta (Ayak)</option>
+                                        <option value="0.5,0.5" data-i18n="opt_pivot_center">Merkez</option>
+                                        <option value="0,0" data-i18n="opt_pivot_topleft">Sol-Üst</option>
+                                    </select>
+                                </div>
+                                <div class="config-group">
+                                    <label data-i18n="sprite_ppu">Unity PPU</label>
+                                    <input type="number" class="ctrl-number" id="spritePpu" value="16" min="1" max="256">
+                                </div>
+                            </div>
+
+                            <div class="sprite-footer-row">
+                                <div class="sprite-options">
+                                    <label class="toggle-row">
+                                        <input type="checkbox" id="spriteTrim" checked>
+                                        <div class="toggle-switch"></div>
+                                        <span data-i18n="sprite_trim">Trim (Boş Kenarları Kırp)</span>
+                                    </label>
+                                    <label class="toggle-row">
+                                        <input type="checkbox" id="spritePot">
+                                        <div class="toggle-switch"></div>
+                                        <span data-i18n="sprite_pot">Power-of-Two (2^N Boyut)</span>
+                                    </label>
+                                    <label class="toggle-row">
+                                        <input type="checkbox" id="spriteTransparent" checked>
+                                        <div class="toggle-switch"></div>
+                                        <span data-i18n="sprite_transparent">Transparan arka plan</span>
+                                    </label>
+                                </div>
+
+                                <div class="sprite-actions">
+                                    <button class="btn-generate" id="generateSpriteBtn" disabled>
+                                        <i class="fas fa-layer-group"></i> <span data-i18n="sprite_generate_btn">Sprite Sheet Oluştur</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Frame preview -->
+                        <div class="frames-container" id="framesContainer">
+                            <div class="frames-grid" id="framesGrid"></div>
+                        </div>
+
+                        <!-- Sheet preview -->
+                        <div class="sheet-preview hidden" id="sheetPreview">
+                            <div class="section-title" data-i18n="sprite_preview_title">Sprite Sheet Önizleme</div>
+                            <div class="sheet-canvas-wrap">
+                                <canvas id="spriteSheetCanvas" class="sheet-canvas"></canvas>
+                            </div>
+                            <div class="sheet-actions" style="flex-wrap:wrap">
+                                <button class="btn-download" id="downloadSheetBtn">
+                                    <i class="fas fa-download"></i> <span data-i18n="sprite_dl_png">PNG İndir</span>
+                                </button>
+                                <button class="btn-action" id="downloadMetaBtn">
+                                    <i class="fas fa-code"></i> <span data-i18n="sprite_dl_json">JSON (TexturePacker)</span>
+                                </button>
+                                <button class="btn-action" data-engine-zip="unity"><i class="fas fa-box-archive"></i> Unity ZIP</button>
+                                <button class="btn-action" data-engine-zip="godot"><i class="fas fa-box-archive"></i> Godot 4 ZIP</button>
+                                <button class="btn-action" data-engine-zip="aseprite"><i class="fas fa-box-archive"></i> Aseprite ZIP</button>
+                                <button class="btn-action" data-engine-zip="phaser"><i class="fas fa-box-archive"></i> Phaser ZIP</button>
+                                <button class="btn-action" data-engine-zip="tiled"><i class="fas fa-box-archive"></i> Tiled ZIP</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: PALETTE -->
+        <div class="tab-content hidden" id="tab-palette">
+            <div class="workspace single-panel">
+                <div class="panel full-panel">
+                    <div class="tab-hero">
+                        <div class="tab-title"><i class="fas fa-palette"></i> <span data-i18n="palette_title">Renk Paleti Analizi</span></div>
+                        <p class="panel-desc" data-i18n="palette_desc">Son oluşturulan görselinizdeki renk paletini görüntüleyin ve oyun motorunuza aktarın.</p>
+                    </div>
+
+                    <div class="palette-workspace">
+                        <div class="palette-display" id="paletteDisplay">
+                            <div class="palette-empty" data-i18n="palette_empty">Önce bir pixel art oluşturun.</div>
+                        </div>
+
+                        <div class="palette-exports">
+                            <div class="section-title" style="margin-top:1.5rem" data-i18n="palette_export_formats">Export Formatları</div>
+                            <div class="export-grid">
+                                <button class="export-card" id="exportGPL">
+                                    <i class="fas fa-file-code"></i>
+                                    <span>.GPL</span>
+                                    <small>GIMP / Aseprite</small>
+                                </button>
+                                <button class="export-card" id="exportACO">
+                                    <i class="fas fa-file-code"></i>
+                                    <span>.ACO</span>
+                                    <small>Adobe Photoshop</small>
+                                </button>
+                                <button class="export-card" id="exportASE">
+                                    <i class="fas fa-swatchbook"></i>
+                                    <span>.ASE</span>
+                                    <small>Adobe Swatch</small>
+                                </button>
+                                <button class="export-card" id="exportHEX">
+                                    <i class="fas fa-hashtag"></i>
+                                    <span>HEX List</span>
+                                    <small>CSS / Web</small>
+                                </button>
+                                <button class="export-card" id="exportUnity">
+                                    <i class="fas fa-gamepad"></i>
+                                    <span>Unity C#</span>
+                                    <small>Color Array</small>
+                                </button>
+                                <button class="export-card" id="exportGodot">
+                                    <i class="fas fa-gamepad"></i>
+                                    <span>Godot GDScript</span>
+                                    <small>Color Array</small>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="palette-preview-code" id="paletteCode"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: EXPORT -->
+        <div class="tab-content hidden" id="tab-export">
+            <div class="workspace single-panel">
+                <div class="panel full-panel">
+                    <div class="tab-hero">
+                        <div class="tab-title"><i class="fas fa-file-export"></i> <span data-i18n="export_title">Oyun Motoru Export</span></div>
+                        <p class="panel-desc" data-i18n="export_desc">Pixel art'ınızı oyun motorunuza uygun formatlarda dışa aktarın.</p>
+                    </div>
+
+                    <div class="export-workspace">
+                        <div class="export-source-bar">
+                            <label for="exportSourceSelect" data-i18n="lbl_export_source">Aktif Export Kaynağı:</label>
+                            <select class="ctrl-select" id="exportSourceSelect">
+                                <option value="auto" selected data-i18n="opt_src_auto">Otomatik (Son Üretilen)</option>
+                                <option value="convert" data-i18n="opt_src_convert">Dönüştür (Tek Sprite)</option>
+                                <option value="animate" data-i18n="opt_src_animate">Animasyon (1:1 Kareler)</option>
+                                <option value="spritesheet" data-i18n="opt_src_sheet">Sprite Sheet (Atlas)</option>
+                            </select>
+                            <span id="exportSourceStatus" class="export-source-status" data-i18n="export_no_content">Henüz içerik üretilmedi</span>
+                        </div>
+                        <div class="engine-cards">
+                            <div class="engine-card" id="engineUnity">
+                                <div class="engine-icon">🎮</div>
+                                <h3>Unity</h3>
+                                <p data-i18n="unity_desc">PNG + .png.meta (Point filtre, PPU, Sprite Mode Multiple, ters-Y rect'ler)</p>
+                                <div class="engine-actions">
+                                    <button class="btn-sm btn-primary" data-engine-zip="unity"><i class="fas fa-box-archive"></i> <span data-i18n="btn_dl_zip">Paket İndir (.zip)</span></button>
+                                    <button class="btn-sm" id="unitySettingsBtn" data-i18n="btn_import_settings">Import Ayarları</button>
+                                    <button class="btn-sm" id="unityExportBtn" data-i18n="btn_cs_palette">C# Palet</button>
+                                </div>
+                            </div>
+
+                            <div class="engine-card" id="engineGodot">
+                                <div class="engine-icon">🐦</div>
+                                <h3>Godot 4</h3>
+                                <p data-i18n="godot_desc">PNG + .png.import + AnimatedSprite2D için SpriteFrames (.tres)</p>
+                                <div class="engine-actions">
+                                    <button class="btn-sm btn-primary" data-engine-zip="godot"><i class="fas fa-box-archive"></i> <span data-i18n="btn_dl_zip">Paket İndir (.zip)</span></button>
+                                    <button class="btn-sm" id="godotSettingsBtn" data-i18n="btn_import_settings">Import Ayarları</button>
+                                    <button class="btn-sm" id="godotExportBtn">GDScript</button>
+                                </div>
+                            </div>
+
+                            <div class="engine-card" id="engineAseprite">
+                                <div class="engine-icon">🖌️</div>
+                                <h3>Aseprite</h3>
+                                <p data-i18n="aseprite_desc">PNG + Aseprite JSON (frameTags) + çalışan Lua script + GPL palet</p>
+                                <div class="engine-actions">
+                                    <button class="btn-sm btn-primary" data-engine-zip="aseprite"><i class="fas fa-box-archive"></i> <span data-i18n="btn_dl_zip">Paket İndir (.zip)</span></button>
+                                    <button class="btn-sm" id="asepriteExportBtn">GPL <span data-i18n="palette">Palet</span></button>
+                                    <button class="btn-sm" id="asepriteJsonBtn">JSON</button>
+                                    <button class="btn-sm" id="asepriteScriptBtn">Lua</button>
+                                </div>
+                            </div>
+
+                            <div class="engine-card" id="engineGeneric">
+                                <div class="engine-icon">📦</div>
+                                <h3>Phaser / TexturePacker</h3>
+                                <p data-i18n="generic_desc">Phaser 3, PixiJS, Cocos ve Defold uyumlu TexturePacker JSON atlas paketi</p>
+                                <div class="engine-actions">
+                                    <button class="btn-sm btn-primary" data-engine-zip="phaser"><i class="fas fa-box-archive"></i> <span data-i18n="btn_dl_zip">Paket İndir (.zip)</span></button>
+                                    <button class="btn-sm" id="jsonExportBtn" data-i18n="btn_json_preview">JSON Önizle</button>
+                                </div>
+                            </div>
+
+                            <div class="engine-card" id="engineTiled">
+                                <div class="engine-icon">🗺️</div>
+                                <h3>Tiled / LDtk</h3>
+                                <p data-i18n="tiled_desc">Tileset PNG + Tiled (.tsx) XML + LDtk tileset JSON tanımı</p>
+                                <div class="engine-actions">
+                                    <button class="btn-sm btn-primary" data-engine-zip="tiled"><i class="fas fa-box-archive"></i> <span data-i18n="btn_dl_zip">Paket İndir (.zip)</span></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="export-preview" id="exportPreview">
+                            <div class="code-block-wrap hidden" id="codeOutputWrap">
+                                <div class="code-header">
+                                    <span id="codeLabel">Output</span>
+                                    <button class="btn-xs" id="copyCodeBtn"><i class="fas fa-copy"></i> <span data-i18n="btn_copy">Kopyala</span></button>
+                                </div>
+                                <pre class="code-block" id="codeOutput"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- PROCESSING OVERLAY -->
+    <div class="processing-overlay" id="processingOverlay">
+        <div class="processing-box">
+            <div class="proc-progress">
+                <div class="proc-bar" id="procBar"></div>
+            </div>
+            <div class="proc-spinner"></div>
+            <h3 id="procTitle" data-i18n="proc_title">Pixel Art Oluşturuluyor</h3>
+            <p id="procStatus" data-i18n="proc_status">Görsel işleniyor...</p>
+            <button type="button" class="btn-xs" id="procCancelBtn" style="margin-top:10px" data-i18n="btn_cancel">İptal</button>
+        </div>
+    </div>
+
+    <!-- PRO UPGRADE MODAL (shown only in Lite Demo mode) -->
+    <div class="pro-modal" id="proModal">
+        <div class="pro-modal-box">
+            <button type="button" class="pro-modal-close" id="proModalClose"><i class="fas fa-times"></i></button>
+            <div class="pro-modal-badge"><i class="fas fa-crown"></i> PIXOART PRO</div>
+            <h3 data-i18n="pro_modal_title">Pixoart Pro ile Kilidi Açın</h3>
+            <p class="pro-modal-sub" data-i18n="pro_modal_sub">Tek seferlik ödeme — abonelik yok, tamamen çevrimdışı masaüstü + CLI dahil.</p>
+            <div class="pro-modal-feature hidden" id="proModalFeature"></div>
+            <ul class="pro-modal-list">
+                <li><i class="fas fa-check"></i> <span data-i18n="pro_feat_1">Tek tık Unity (.png.meta), Godot 4 (SpriteFrames .tres), Aseprite (.json + Lua), Phaser & Tiled (.tsx) ZIP paketleri</span></li>
+                <li><i class="fas fa-check"></i> <span data-i18n="pro_feat_2">Sınırsız kareli MP4/WebM Video → Piksel Animasyon & PNG Kareler ZIP</span></li>
+                <li><i class="fas fa-check"></i> <span data-i18n="pro_feat_3">Binary .ASE / .ACO paletler ve TexturePacker atlas metadata çıktısı</span></li>
+                <li><i class="fas fa-check"></i> <span data-i18n="pro_feat_4">Çevrimdışı Masaüstü Uygulaması + pixoart CLI (build --watch pipeline)</span></li>
+            </ul>
+            <div class="pro-modal-actions">
+                <a class="btn-generate pro-modal-cta" id="proModalCta" href="https://itch.io" target="_blank" rel="noopener">
+                    <i class="fas fa-crown"></i> <span data-i18n="pro_modal_cta">itch.io üzerinden Pro Al</span>
+                </a>
+                <button type="button" class="btn-sm" id="proModalLater" data-i18n="pro_modal_later">Demo ile Devam Et</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script type="module" src="assets/app.js"></script>
+</body>
+</html>
