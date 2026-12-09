@@ -1,4 +1,4 @@
-# Pixoart Studio — Live Preview Demo
+# Pixoart Studio, Live Preview Demo
 
 **Live Demo:** https://jaspersartz.github.io/pixoart-demo/
 
