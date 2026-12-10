@@ -1,6 +1,7 @@
 # Pixoart Studio, Live Preview Demo
 
 **Live Demo:** https://jaspersartz.github.io/pixoart-demo/
+**Get Pixoart Studio Pro:** https://jaspersart.itch.io/pixoart-studio-pro
 
 100% client-side interactive **Preview & Trial Demo** for indie 2D game developers (zero server uploads, runs locally in Web Workers).
 
